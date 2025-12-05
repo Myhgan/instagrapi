@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instagram Photo Downloader</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Instagram Photo Downloader</h1>
+        <p>Tải ảnh/video từ Instagram một cách dễ dàng</p>
+      </header>
+
+      <div class="input-section">
+        <div class="input-group">
+          <input
+            type="text"
+            id="instagramUrl"
+            placeholder="Dán link Instagram vào đây (ví dụ: https://www.instagram.com/p/ABC123/)"
+            autocomplete="off"
+          />
+          <button id="fetchBtn" onclick="fetchInstagramPost()">
+            <span id="btnText">Tải về</span>
+            <span id="loader" class="loader" style="display: none"></span>
+          </button>
+        </div>
+        <p class="hint">Hỗ trợ: Ảnh, Video, Reels, Album (nhiều ảnh)</p>
+      </div>
+
+      <div id="errorMessage" class="error-message" style="display: none"></div>
+      <div
+        id="successMessage"
+        class="success-message"
+        style="display: none"
+      ></div>
+
+      <div id="resultsSection" class="results-section" style="display: none">
+        <div class="results-header">
+          <h2>Kết quả (<span id="imageCount">0</span> file)</h2>
+          <button
+            id="downloadAllBtn"
+            onclick="downloadAll()"
+            class="download-all-btn"
+          >
+            Tải tất cả
+          </button>
+        </div>
+
+        <div id="postInfo" class="post-info"></div>
+
+        <div id="gallery" class="gallery"></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Powered by Instagrapi</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
