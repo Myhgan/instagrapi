@@ -90,24 +90,47 @@ function createMediaItem(item, index) {
   div.className = "media-item";
 
   let mediaElement;
+  let mediaInfo = "";
+
   if (item.type === "photo") {
-    mediaElement = `<img src="${item.thumbnail}" alt="Photo ${
+    // Hiển thị ảnh chất lượng cao, fallback về thumbnail nếu lỗi
+    mediaElement = `<img src="${item.url}" alt="Photo ${
       index + 1
-    }" loading="lazy">`;
+    }" loading="lazy" onerror="this.src='${item.thumbnail}'">`;
+
+    // Hiển thị resolution nếu có
+    if (item.width && item.height) {
+      mediaInfo = ` <small>(${item.width}x${item.height})</small>`;
+    }
   } else {
+    // Hiển thị video với preview và controls
     mediaElement = `
-            <video controls poster="${item.thumbnail}">
+            <video
+                controls
+                preload="metadata"
+                poster="${item.thumbnail}"
+                style="width: 100%; height: 100%; object-fit: cover;"
+            >
                 <source src="${item.url}" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         `;
+
+    // Hiển thị duration nếu có
+    if (item.duration) {
+      const minutes = Math.floor(item.duration / 60);
+      const seconds = Math.floor(item.duration % 60);
+      mediaInfo = ` <small>(${minutes}:${seconds
+        .toString()
+        .padStart(2, "0")})</small>`;
+    }
   }
 
   div.innerHTML = `
         ${mediaElement}
-        <div class="media-overlay">${
-          item.type === "photo" ? "📷 Ảnh" : "🎥 Video"
-        }</div>
+        <div class="media-overlay">
+            ${item.type === "photo" ? "📷 Ảnh" : "🎥 Video"}${mediaInfo}
+        </div>
         <div class="media-actions">
             <button class="download-btn" onclick="downloadSingle(${index})">
                 📥 Tải xuống
