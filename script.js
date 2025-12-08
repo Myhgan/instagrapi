@@ -1,4 +1,4 @@
-const API_URL = "https://instagram-api-rqwr.onrender.com/api";
+const API_URL = "https://instagram-api-production-c725.up.railway.app/api";
 
 let currentMediaData = [];
 
